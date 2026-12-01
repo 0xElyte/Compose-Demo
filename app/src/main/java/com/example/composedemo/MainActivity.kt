@@ -20,6 +20,8 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.verticalScroll
@@ -421,8 +423,8 @@ fun LittleLemonApp() {
     val bottomNavController = rememberNavController()
 
     val bottomTabs = listOf(
-        LittleLemonMenuScreen,
         LittleLemonHomeScreen,
+        LittleLemonMenuScreen,
         LittleLemonLocationScreen
     )
 
@@ -478,7 +480,7 @@ fun LittleLemonApp() {
                 .padding(padding)
 
             Box(modifier = modifier) {
-                NavHost(navController = bottomNavController, startDestination = LittleLemonHomeScreen.route) {
+                NavHost(navController = bottomNavController, startDestination = bottomTabs[selectedIndex.intValue].route) {
                     composable(LittleLemonHomeScreen.route) {
                         if (configuration.orientation == ORIENTATION_LANDSCAPE) {
                             Row(
@@ -510,12 +512,47 @@ fun LittleLemonApp() {
                     }
 
                     composable(LittleLemonMenuScreen.route) {
-                        Column(
-                            verticalArrangement = Arrangement.Center,
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            Text("Menu Screen", fontSize = 24.sp)
+                        LazyVerticalGrid(columns = GridCells.Adaptive(140.dp)) {
+                            items(100) {
+                                Card(
+                                    elevation = CardDefaults.cardElevation(16.dp),
+                                    modifier = Modifier.padding(8.dp)
+                                ) {
+                                    Box(
+                                        modifier = Modifier
+                                            .padding(8.dp)
+                                            .fillMaxSize()
+                                    ) {
+                                        Image(
+                                            painter = painterResource(id = R.drawable.greeksalad),
+                                            contentDescription = "Greek Salad",
+                                            contentScale = ContentScale.FillWidth,
+                                            modifier = Modifier.fillMaxWidth()
+                                        )
+                                        Text(
+                                            text = "Greek Salad",
+                                            fontSize = 18.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            textAlign = TextAlign.Center,
+                                            modifier = Modifier
+                                                .fillMaxWidth()
+                                                .background(Color.White)
+                                                .align(Alignment.TopStart)
+
+                                        )
+                                        Text(
+                                            text = "$12.99",
+                                            fontSize = 18.sp,
+                                            fontWeight = FontWeight.Bold,
+                                            modifier = Modifier
+                                                .background(Color.White)
+                                                .padding(start = 4.dp, end = 4.dp)
+                                                .align(Alignment.BottomEnd)
+
+                                        )
+                                    }
+                                }
+                            }
                         }
                     }
 
