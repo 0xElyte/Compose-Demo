@@ -512,7 +512,7 @@ fun LittleLemonApp() {
                     }
 
                     composable(LittleLemonMenuScreen.route) {
-                        LazyVerticalGrid(columns = GridCells.Adaptive(140.dp)) {
+                        LazyVerticalGrid(columns = GridCells.Fixed(2)) {
                             items(100) {
                                 Card(
                                     elevation = CardDefaults.cardElevation(16.dp),
@@ -578,20 +578,20 @@ fun HeroSection(modifier: Modifier = Modifier) {
     Column(
         modifier
             .fillMaxWidth()
-            .background(color = colorResource(R.color.teal_700))
+            .background(BrandColors.green)
             .padding(16.dp)
     ) {
         Text(
             text = stringResource(R.string.little_lemon),
             fontSize = 32.sp,
             fontWeight = FontWeight.ExtraBold,
-            color = colorResource(R.color.little_lemon_yellow),
+            color = BrandColors.yellow,
             modifier = Modifier.padding(top = 16.dp)
         )
 
         Text(
             text = stringResource(R.string.chicago),
-            color = colorResource(R.color.white),
+            color = BrandColors.cloud,
             fontSize = 22.sp,
             fontWeight = FontWeight.W400,
             modifier = Modifier.padding(bottom = 8.dp)
@@ -606,7 +606,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
         ) {
             Text(
                 text = stringResource(R.string.hero_description),
-                color = colorResource(R.color.white),
+                color = BrandColors.cloud,
                 fontSize = 16.sp,
                 lineHeight = 20.sp,
                 modifier = Modifier.weight(0.6f)
@@ -629,10 +629,8 @@ fun HeroSection(modifier: Modifier = Modifier) {
                 Toast.makeText(
                     context, "Order Successful", Toast.LENGTH_SHORT
                 ).show()
-
-
             },
-            colors = ButtonDefaults.buttonColors(containerColor = colorResource(R.color.little_lemon_yellow)),
+            colors = ButtonDefaults.buttonColors(containerColor = BrandColors.yellow),
             shape = RoundedCornerShape(20.dp),
             modifier = Modifier.padding(top = 16.dp)
         ) {
@@ -668,6 +666,7 @@ fun WeeklySpecialCard(modifier: Modifier = Modifier) {
     ) {
         Text(
             text = "Weekly Special",
+            color = BrandColors.charcoal,
             fontSize = 26.sp,
             fontWeight = FontWeight.Bold,
             modifier = Modifier
@@ -693,6 +692,7 @@ fun MenuDish(modifier: Modifier = Modifier) {
                 Column {
                     Text(
                         text = "Greek Salad",
+                        color = BrandColors.charcoal,
                         fontSize = 18.sp,
                         fontWeight = FontWeight.Bold
                     )
@@ -701,7 +701,7 @@ fun MenuDish(modifier: Modifier = Modifier) {
                         text = "The famous Greek salad of " +
                                 "crispy lettuce, peppers, olives, " +
                                 "our Chicago ...",
-                        color = Color.Gray,
+                        color = BrandColors.green,
                         modifier = Modifier
                             .padding(top = 5.dp, bottom = 5.dp)
                             .fillMaxWidth(.75f)
@@ -709,7 +709,7 @@ fun MenuDish(modifier: Modifier = Modifier) {
 
                     Text(
                         text = "$12.99",
-                        color = Color.Gray,
+                        color = BrandColors.green,
                         fontWeight = FontWeight.Bold
                     )
                 }
@@ -724,7 +724,7 @@ fun MenuDish(modifier: Modifier = Modifier) {
         HorizontalDivider(
             modifier = Modifier.padding(start = 8.dp, end = 8.dp),
             thickness = 1.dp,
-            color = Color.LightGray.copy(alpha = 0.5F)
+            color = BrandColors.yellow,
         )
     }
 }
