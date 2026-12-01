@@ -1,6 +1,5 @@
 package com.example.composedemo
 
-import android.annotation.SuppressLint
 import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import android.os.Bundle
 import android.widget.Toast
@@ -61,6 +60,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -413,7 +413,7 @@ fun ComposeQuadrantApp() {
 }
 
 // ======================= Little Lemon App =======================
-@SuppressLint("AutoboxingStateCreation")
+@Preview
 @Composable
 fun LittleLemonApp() {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
@@ -474,17 +474,24 @@ fun LittleLemonApp() {
                 }
             }
         ) { padding ->
-            val modifier = Modifier
-                .fillMaxSize()
-                .background(color = colorResource(R.color.bg_off_white))
-                .padding(padding)
-
-            Box(modifier = modifier) {
-                NavHost(navController = bottomNavController, startDestination = bottomTabs[selectedIndex.intValue].route) {
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(color = colorResource(R.color.bg_off_white))
+                    .padding(padding),
+                contentAlignment = Alignment.TopStart
+            ) {
+                NavHost(
+                    navController = bottomNavController,
+                    startDestination = bottomTabs[selectedIndex.intValue].route,
+                    modifier = Modifier.fillMaxSize()
+                ) {
                     composable(LittleLemonHomeScreen.route) {
                         if (configuration.orientation == ORIENTATION_LANDSCAPE) {
                             Row(
-                                modifier = modifier,
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(color = colorResource(R.color.bg_off_white)),
                                 horizontalArrangement = Arrangement.SpaceEvenly
                             ) {
                                 HeroSection(
@@ -502,7 +509,9 @@ fun LittleLemonApp() {
                             }
                         } else {
                             Column(
-                                modifier = modifier
+                                modifier = Modifier
+                                    .fillMaxSize()
+                                    .background(color = colorResource(R.color.bg_off_white))
                                     .verticalScroll(rememberScrollState())
                             ) {
                                 HeroSection()
@@ -512,7 +521,10 @@ fun LittleLemonApp() {
                     }
 
                     composable(LittleLemonMenuScreen.route) {
-                        LazyVerticalGrid(columns = GridCells.Fixed(2)) {
+                        LazyVerticalGrid(
+                            columns = GridCells.Fixed(2),
+                            modifier = Modifier.fillMaxSize()
+                        ) {
                             items(100) {
                                 Card(
                                     elevation = CardDefaults.cardElevation(16.dp),
@@ -583,7 +595,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
     ) {
         Text(
             text = stringResource(R.string.little_lemon),
-            fontSize = 32.sp,
+            fontSize = 40.sp,
             fontWeight = FontWeight.ExtraBold,
             color = BrandColors.yellow,
             modifier = Modifier.padding(top = 16.dp)
@@ -593,7 +605,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
             text = stringResource(R.string.chicago),
             color = BrandColors.cloud,
             fontSize = 22.sp,
-            fontWeight = FontWeight.W400,
+            fontWeight = FontWeight.Bold,
             modifier = Modifier.padding(bottom = 8.dp)
         )
 
@@ -607,7 +619,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.hero_description),
                 color = BrandColors.cloud,
-                fontSize = 16.sp,
+                fontSize = 18.sp,
                 lineHeight = 20.sp,
                 modifier = Modifier.weight(0.6f)
             )
@@ -637,7 +649,7 @@ fun HeroSection(modifier: Modifier = Modifier) {
             Text(
                 text = stringResource(R.string.hero_cta_btn_text),
                 color = colorResource(R.color.text_black),
-                fontSize = 16.sp,
+                fontSize = 18.sp,
                 fontWeight = FontWeight.W500,
             )
         }
