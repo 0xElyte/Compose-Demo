@@ -94,8 +94,7 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-//            MyApp()
-            TextStylingDemo()
+            MyApp()
         }
 
     }
@@ -143,6 +142,10 @@ fun MyApp() {
         composable(LoginScreenApp.route) {
             LoginScreenApp()
         }
+
+        composable(AnimationDemoApp.route) {
+            AnimationDemoApp()
+        }
     }
 }
 
@@ -181,7 +184,8 @@ fun BottomTabNavigation() {
         ComposeTutorialAppBottomNav,
         ComposeQuadrantAppBottomNav,
         LittleLemonAppBottomNav,
-        LoginScreenAppBottomNav
+        LoginScreenAppBottomNav,
+        AnimationDemoBottomNav
     )
 
     Scaffold(
@@ -219,11 +223,12 @@ fun BottomTabNavigation() {
             startDestination = TaskAppBottomNav.route,
             modifier = Modifier.padding(paddingValues)
         ) {
-            composable(TaskApp.route) { TaskApp(null) }
+            composable(TaskApp.route) { TaskApp(97) }
             composable(ComposeTutorialApp.route) { ComposeTutorialApp() }
             composable(ComposeQuadrantApp.route) { ComposeQuadrantApp() }
             composable(LittleLemonApp.route) { LittleLemonApp() }
             composable(LoginScreenApp.route) { LoginScreenApp() }
+            composable(AnimationDemoApp.route) { AnimationDemoApp() }
         }
     }
 }
@@ -285,6 +290,13 @@ fun ScreenNavigationApp(navController: NavHostController) {
             "LoginScreen App",
             onClick = {
                 navController.navigate(LoginScreenApp.route)
+            }
+        )
+
+        NavButton(
+            "Animation Demo",
+            onClick = {
+                navController.navigate(AnimationDemoApp.route)
             }
         )
     }
@@ -829,6 +841,31 @@ fun LoginScreenApp() {
     }
 }
 
+// ======================= Animation Demo Screen =======================
+@Composable
+fun AnimationDemoApp() {
+    val navController = rememberNavController()
+
+    NavHost(navController, startDestination = "animation_demo_home") {
+        composable("animation_demo_home") {
+            Box(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center
+            ) {
+                Column(
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    modifier = Modifier.wrapContentSize()
+                ) {
+                    NavButton("Text Styling Demo") { navController.navigate(TextStylingDemoApp.route) }
+                }
+            }
+        }
+
+        composable(TextStylingDemoApp.route) { TextStylingDemo() }
+    }
+}
+
 @Composable
 fun TextStylingDemo() {
     var textAlpha by remember{
@@ -882,7 +919,13 @@ fun TextStylingDemo() {
                 withStyle(
                     style = SpanStyle(
                         fontSize = 38.sp,
-                        color = Color.White
+                        color = Color.White,
+                        textDecoration = TextDecoration.combine(
+                            listOf(
+                                TextDecoration.LineThrough,
+                                TextDecoration.Underline
+                            )
+                        ),
                     )
                 ) {
                     append("y ")
@@ -914,7 +957,13 @@ fun TextStylingDemo() {
                 withStyle(
                     style = SpanStyle(
                         fontSize = 38.sp,
-                        color = Color.White
+                        color = Color.White,
+                        textDecoration = TextDecoration.combine(
+                            listOf(
+                                TextDecoration.LineThrough,
+                                TextDecoration.Underline
+                            )
+                        ),
                     )
                 ) {
                     append("ext")
@@ -924,4 +973,9 @@ fun TextStylingDemo() {
             modifier = Modifier.wrapContentSize(align = Alignment.Center).alpha(animateTextAlpha)
         )
     }
+}
+
+@Composable
+fun WoofApp() {
+
 }

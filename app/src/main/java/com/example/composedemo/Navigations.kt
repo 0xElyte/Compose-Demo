@@ -2,6 +2,7 @@ package com.example.composedemo
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Home
+import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material.icons.filled.ThumbUp
@@ -38,6 +39,10 @@ object HomePageApp : Navigations {
 
 object LoginScreenApp : Navigations {
     override val route = "LoginScreenApp"
+}
+
+object AnimationDemoApp : Navigations {
+    override val route = "AnimationDemoApp"
 }
 
 // ================ Bottom Tab Navigation ================
@@ -77,6 +82,12 @@ object LoginScreenAppBottomNav : BottomNavItem {
     override val route = LoginScreenApp.route
 }
 
+object AnimationDemoBottomNav : BottomNavItem {
+    override val title = "Animation Demo"
+    override val icon = Icons.Default.PlayArrow
+    override val route = AnimationDemoApp.route
+}
+
 // Little Lemon Tabbed Navigation
 interface LittleLemonTabDestinations {
     val route: String
@@ -84,13 +95,11 @@ interface LittleLemonTabDestinations {
     val title: String
 }
 
-
 object LittleLemonMenuScreen : LittleLemonTabDestinations {
     override val route = "Menu"
     override val icon = R.drawable.ic_menu
     override val title = "Menu"
 }
-
 
 object LittleLemonHomeScreen : LittleLemonTabDestinations {
     override val route = "Home"
@@ -98,9 +107,17 @@ object LittleLemonHomeScreen : LittleLemonTabDestinations {
     override val title = "Home"
 }
 
-
 object LittleLemonLocationScreen : LittleLemonTabDestinations {
     override val route = "Location"
     override val icon = R.drawable.ic_location
     override val title = "Location"
+}
+
+// ================ Animation Demo Navigation ================
+interface AnimationDemoNav {
+    val route: String
+}
+
+object TextStylingDemoApp : AnimationDemoNav {
+    override val route = "TextStylingAppDemo"
 }
