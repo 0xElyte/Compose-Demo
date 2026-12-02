@@ -1,6 +1,7 @@
 package com.example.composedemo
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.BusinessCenter
 import androidx.compose.material.icons.filled.Home
 import androidx.compose.material.icons.filled.PlayArrow
 import androidx.compose.material.icons.filled.Settings
@@ -45,6 +46,10 @@ object AnimationDemoApp : Navigations {
     override val route = "AnimationDemoApp"
 }
 
+object WoofApp : Navigations {
+    override val route = "WoofApp"
+}
+
 // ================ Bottom Tab Navigation ================
 interface BottomNavItem {
     val title: String
@@ -86,6 +91,12 @@ object AnimationDemoBottomNav : BottomNavItem {
     override val title = "Animation Demo"
     override val icon = Icons.Default.PlayArrow
     override val route = AnimationDemoApp.route
+}
+
+object WoofAppBottomNav : BottomNavItem {
+    override val title = "Woof App"
+    override val icon = Icons.Default.BusinessCenter
+    override val route = WoofApp.route
 }
 
 // Little Lemon Tabbed Navigation

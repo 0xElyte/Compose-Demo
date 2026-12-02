@@ -85,7 +85,6 @@ import androidx.compose.ui.text.input.TextFieldValue
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.navigation.NavDestination.Companion.hierarchy
@@ -99,6 +98,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.composedemo.data.Dog
 import com.example.composedemo.data.dogs
+import com.example.composedemo.ui.theme.ComposeDemoTheme
 import com.example.composedemo.ui.theme.WoofTheme
 
 
@@ -107,8 +107,11 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         setContent {
-//            MyApp()
-            WoofApp()
+            ComposeDemoTheme {
+                Surface(modifier = Modifier.fillMaxSize()) {
+                    MyApp()
+                }
+            }
         }
     }
 }
@@ -159,6 +162,10 @@ fun MyApp() {
         composable(AnimationDemoApp.route) {
             AnimationDemoApp()
         }
+
+        composable(WoofApp.route) {
+            WoofApp()
+        }
     }
 }
 
@@ -193,6 +200,7 @@ fun BottomTabNavigation() {
     val bottomNavController = rememberNavController()
 
     val destinationList = listOf(
+        WoofAppBottomNav,
         TaskAppBottomNav,
         ComposeTutorialAppBottomNav,
         ComposeQuadrantAppBottomNav,
@@ -242,6 +250,7 @@ fun BottomTabNavigation() {
             composable(LittleLemonApp.route) { LittleLemonApp() }
             composable(LoginScreenApp.route) { LoginScreenApp() }
             composable(AnimationDemoApp.route) { AnimationDemoApp() }
+            composable(WoofApp.route) { WoofApp() }
         }
     }
 }
@@ -310,6 +319,13 @@ fun ScreenNavigationApp(navController: NavHostController) {
             "Animation Demo",
             onClick = {
                 navController.navigate(AnimationDemoApp.route)
+            }
+        )
+
+        NavButton(
+            "Woof App",
+            onClick = {
+                navController.navigate(WoofApp.route)
             }
         )
     }
@@ -988,6 +1004,7 @@ fun TextStylingDemo() {
     }
 }
 
+// ======================= Woof App =======================
 @Composable
 fun WoofApp() {
     WoofTheme {
@@ -1115,16 +1132,5 @@ fun DogInformation(
             text = stringResource(R.string.years_old, dogAge),
             style = MaterialTheme.typography.bodyLarge
         )
-    }
-}
-
-/**
- * Composable that displays what the UI of the app looks like in light theme in the design tab.
- */
-@Preview(showBackground = true, showSystemUi = true)
-@Composable
-fun WoofPreview() {
-    WoofTheme(darkTheme = false) {
-        WoofApp()
     }
 }
