@@ -23,7 +23,7 @@ import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
 
 @Composable
-fun TopAppBar(drawerState: DrawerState, scope: CoroutineScope) {
+fun TopAppBar(drawerState: DrawerState? = null, scope: CoroutineScope? = null) {
     val context = LocalContext.current
 
     Row(
@@ -31,18 +31,27 @@ fun TopAppBar(drawerState: DrawerState, scope: CoroutineScope) {
         verticalAlignment = Alignment.CenterVertically,
         modifier = Modifier.fillMaxWidth().padding(top = 50.dp, start = 6.dp, end = 6.dp, bottom = 6.dp)
     ) {
-        IconButton(onClick = { scope.launch { drawerState.open() } }) {
-            Icon(Icons.Default.Menu, contentDescription = "Open Drawer")
+        IconButton(onClick = { scope?.launch { drawerState?.open() } }) {
+            Image(
+                painter = painterResource(id = R.drawable.ic_hamburger_menu),
+                contentDescription = "Menu Icon",
+                modifier = Modifier.size(24.dp)
+            )
         }
 
         Image(
-            painter = painterResource(R.drawable.littlelemontopbarlogo),
+            painter = painterResource(id = R.drawable.littlelemonimgtxt_nobg),
             contentDescription = "Little Lemon Logo",
-            modifier = Modifier.fillMaxWidth(0.5f)
+            modifier = Modifier.fillMaxWidth(0.5F)
+                .padding(horizontal = 20.dp)
         )
 
         IconButton(onClick = { Toast.makeText(context, "Cart Clicked", Toast.LENGTH_SHORT).show() }) {
-            Icon(Icons.Default.ShoppingCart, contentDescription = "Open Cart")
+            Image(
+                painter = painterResource(id = R.drawable.ic_cart),
+                contentDescription = "Cart",
+                modifier = Modifier.size(24.dp)
+            )
         }
     }
 }

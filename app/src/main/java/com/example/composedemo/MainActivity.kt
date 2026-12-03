@@ -1,6 +1,5 @@
 package com.example.composedemo
 
-import android.content.res.Configuration.ORIENTATION_LANDSCAPE
 import android.os.Bundle
 import android.widget.Toast
 import androidx.activity.ComponentActivity
@@ -19,11 +18,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -32,17 +29,13 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CenterAlignedTopAppBar
 import androidx.compose.material3.DrawerValue
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalDrawerSheet
@@ -71,7 +64,6 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.colorResource
 import androidx.compose.ui.res.dimensionResource
@@ -98,7 +90,10 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.example.composedemo.data.Dog
 import com.example.composedemo.data.dogs
+import com.example.composedemo.littlelemon.DishDetails
+import com.example.composedemo.littlelemon.HomeScreen
 import com.example.composedemo.ui.theme.ComposeDemoTheme
+import com.example.composedemo.ui.theme.LittleLemonTheme
 import com.example.composedemo.ui.theme.WoofTheme
 
 
@@ -241,7 +236,7 @@ fun BottomTabNavigation() {
     ) { paddingValues ->
         NavHost(
             navController = bottomNavController,
-            startDestination = TaskAppBottomNav.route,
+            startDestination = destinationList.first().route,
             modifier = Modifier.padding(paddingValues)
         ) {
             composable(TaskApp.route) { TaskApp(97) }
@@ -474,7 +469,7 @@ fun ComposeQuadrantApp() {
 fun LittleLemonApp() {
     val drawerState = rememberDrawerState(DrawerValue.Closed)
     val scope = rememberCoroutineScope()
-    val configuration = LocalConfiguration.current
+//    val configuration = LocalConfiguration.current
 
     val bottomNavController = rememberNavController()
 
@@ -486,314 +481,169 @@ fun LittleLemonApp() {
 
     val selectedIndex = rememberSaveable{ mutableIntStateOf(0) }
 
-    ModalNavigationDrawer(
-        drawerState = drawerState,
-        drawerContent = {
-            ModalDrawerSheet {
-                DrawerPanel(
-                    drawerState = drawerState,
-                    scope = scope
-                )
-            }
-        }
-    ) {
-        Scaffold(
-            topBar = {
-                TopAppBar(drawerState, scope)
-            },
-
-            bottomBar = {
-                NavigationBar {
-                    for ((index, destination) in bottomTabs.withIndex()) {
-                        NavigationBarItem(
-                            selected = selectedIndex.intValue == index,
-
-                            onClick = {
-                                selectedIndex.intValue = index
-
-                                bottomNavController.navigate(destination.route) {
-                                    popUpTo(LittleLemonHomeScreen.route)
-                                    launchSingleTop = true
-                                }
-                            },
-
-                            icon = {
-                                Icon(
-                                    painter = painterResource(id = destination.icon),
-                                    contentDescription = destination.title
-                                )
-                            },
-
-                            label = { Text(text = destination.title) }
-                        )
-                    }
+    LittleLemonTheme {
+        ModalNavigationDrawer(
+            drawerState = drawerState,
+            drawerContent = {
+                ModalDrawerSheet {
+                    DrawerPanel(
+                        drawerState = drawerState,
+                        scope = scope
+                    )
                 }
             }
-        ) { padding ->
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(color = colorResource(R.color.bg_off_white))
-                    .padding(padding),
-                contentAlignment = Alignment.TopStart
-            ) {
-                NavHost(
-                    navController = bottomNavController,
-                    startDestination = bottomTabs[selectedIndex.intValue].route,
-                    modifier = Modifier.fillMaxSize()
-                ) {
-                    composable(LittleLemonHomeScreen.route) {
-                        if (configuration.orientation == ORIENTATION_LANDSCAPE) {
-                            Row(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(color = colorResource(R.color.bg_off_white)),
-                                horizontalArrangement = Arrangement.SpaceEvenly
-                            ) {
-                                HeroSection(
-                                    modifier = Modifier
-                                        .weight(0.5f)
-                                        .fillMaxHeight()
-                                        .verticalScroll(rememberScrollState())
-                                )
-                                LowerPanel(
-                                    modifier = Modifier
-                                        .weight(0.5f)
-                                        .fillMaxHeight()
-                                        .verticalScroll(rememberScrollState())
-                                )
-                            }
-                        } else {
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(color = colorResource(R.color.bg_off_white))
-                                    .verticalScroll(rememberScrollState())
-                            ) {
-                                HeroSection()
-                                LowerPanel()
-                            }
+        ) {
+            Scaffold(
+                topBar = {
+                    TopAppBar(drawerState, scope)
+                },
+
+                bottomBar = {
+                    NavigationBar {
+                        for ((index, destination) in bottomTabs.withIndex()) {
+                            NavigationBarItem(
+                                selected = selectedIndex.intValue == index,
+
+                                onClick = {
+                                    selectedIndex.intValue = index
+
+                                    bottomNavController.navigate(destination.route) {
+                                        popUpTo(LittleLemonHomeScreen.route)
+                                        launchSingleTop = true
+                                    }
+                                },
+
+                                icon = {
+                                    Icon(
+                                        painter = painterResource(id = destination.icon),
+                                        contentDescription = destination.title
+                                    )
+                                },
+
+                                label = { Text(text = destination.title) }
+                            )
                         }
                     }
+                }
+            ) { padding ->
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(color = colorResource(R.color.bg_off_white))
+                        .padding(padding),
+                    contentAlignment = Alignment.TopStart
+                ) {
+                    NavHost(
+                        navController = bottomNavController,
+                        startDestination = bottomTabs[selectedIndex.intValue].route,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        composable(LittleLemonHomeScreen.route) {
+                            HomeScreen(bottomNavController)
 
-                    composable(LittleLemonMenuScreen.route) {
-                        LazyVerticalGrid(
-                            columns = GridCells.Fixed(2),
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            items(100) {
-                                Card(
-                                    elevation = CardDefaults.cardElevation(16.dp),
-                                    modifier = Modifier.padding(8.dp)
+                            /*
+                            if (configuration.orientation == ORIENTATION_LANDSCAPE) {
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(color = colorResource(R.color.bg_off_white)),
+                                    horizontalArrangement = Arrangement.SpaceEvenly
                                 ) {
-                                    Box(
+                                    HeroSection(
                                         modifier = Modifier
-                                            .padding(8.dp)
-                                            .fillMaxSize()
+                                            .weight(0.5f)
+                                            .fillMaxHeight()
+                                            .verticalScroll(rememberScrollState())
+                                    )
+                                    LowerPanel(
+                                        modifier = Modifier
+                                            .weight(0.5f)
+                                            .fillMaxHeight()
+                                            .verticalScroll(rememberScrollState())
+                                    )
+                                }
+                            } else {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(color = colorResource(R.color.bg_off_white))
+                                        .verticalScroll(rememberScrollState())
+                                ) {
+                                    HeroSection()
+                                    LowerPanel()
+                                }
+                            } */
+                        }
+
+                        composable(LittleLemonMenuScreen.route) {
+                            LazyVerticalGrid(
+                                columns = GridCells.Fixed(2),
+                                modifier = Modifier.fillMaxSize()
+                            ) {
+                                items(100) {
+                                    Card(
+                                        elevation = CardDefaults.cardElevation(16.dp),
+                                        modifier = Modifier.padding(8.dp)
                                     ) {
-                                        Image(
-                                            painter = painterResource(id = R.drawable.greeksalad),
-                                            contentDescription = "Greek Salad",
-                                            contentScale = ContentScale.FillWidth,
-                                            modifier = Modifier.fillMaxWidth()
-                                        )
-                                        Text(
-                                            text = "Greek Salad",
-                                            fontSize = 18.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            textAlign = TextAlign.Center,
+                                        Box(
                                             modifier = Modifier
-                                                .fillMaxWidth()
-                                                .background(Color.White)
-                                                .align(Alignment.TopStart)
+                                                .padding(8.dp)
+                                                .fillMaxSize()
+                                        ) {
+                                            Image(
+                                                painter = painterResource(id = R.drawable.greeksalad),
+                                                contentDescription = "Greek Salad",
+                                                contentScale = ContentScale.FillWidth,
+                                                modifier = Modifier.fillMaxWidth()
+                                            )
+                                            Text(
+                                                text = "Greek Salad",
+                                                fontSize = 18.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                textAlign = TextAlign.Center,
+                                                modifier = Modifier
+                                                    .fillMaxWidth()
+                                                    .background(Color.White)
+                                                    .align(Alignment.TopStart)
 
-                                        )
-                                        Text(
-                                            text = "$12.99",
-                                            fontSize = 18.sp,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier
-                                                .background(Color.White)
-                                                .padding(start = 4.dp, end = 4.dp)
-                                                .align(Alignment.BottomEnd)
+                                            )
+                                            Text(
+                                                text = "$12.99",
+                                                fontSize = 18.sp,
+                                                fontWeight = FontWeight.Bold,
+                                                modifier = Modifier
+                                                    .background(Color.White)
+                                                    .padding(start = 4.dp, end = 4.dp)
+                                                    .align(Alignment.BottomEnd)
 
-                                        )
+                                            )
+                                        }
                                     }
                                 }
                             }
                         }
-                    }
 
-                    composable(LittleLemonLocationScreen.route) {
-                        Column(
-                            verticalArrangement = Arrangement.Center,
-                            horizontalAlignment = Alignment.CenterHorizontally,
-                            modifier = Modifier.fillMaxSize()
+                        composable(LittleLemonLocationScreen.route) {
+                            Column(
+                                verticalArrangement = Arrangement.Center,
+                                horizontalAlignment = Alignment.CenterHorizontally,
+                                modifier = Modifier.fillMaxSize()
+                            ) {
+                                Text("Location Screen", fontSize = 24.sp)
+                            }
+                        }
+
+                        composable(
+                            DishDetails.route + "/{${DishDetails.argDishId}}",
+                            arguments = listOf(navArgument(DishDetails.argDishId) { type = NavType.IntType })
                         ) {
-                            Text("Location Screen", fontSize = 24.sp)
+                            val id = requireNotNull(it.arguments?.getInt(DishDetails.argDishId)) { "Dish id is null" }
+                            DishDetails(id)
                         }
                     }
                 }
             }
         }
-    }
-}
-
-@Composable
-fun HeroSection(modifier: Modifier = Modifier) {
-    val context = LocalContext.current
-
-    Column(
-        modifier
-            .fillMaxWidth()
-            .background(BrandColors.green)
-            .padding(16.dp)
-    ) {
-        Text(
-            text = stringResource(R.string.little_lemon),
-            fontSize = 40.sp,
-            fontWeight = FontWeight.ExtraBold,
-            color = BrandColors.yellow,
-            modifier = Modifier.padding(top = 16.dp)
-        )
-
-        Text(
-            text = stringResource(R.string.chicago),
-            color = BrandColors.cloud,
-            fontSize = 22.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier.padding(bottom = 8.dp)
-        )
-
-        Row(
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.Top,
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(top = 16.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.hero_description),
-                color = BrandColors.cloud,
-                fontSize = 18.sp,
-                lineHeight = 20.sp,
-                modifier = Modifier.weight(0.6f)
-            )
-
-            Image(
-                painter = painterResource(R.drawable.little_lemon_hero_image),
-                contentDescription = null,
-                contentScale = ContentScale.Crop,
-                modifier = Modifier
-                    .padding(start = 16.dp)
-                    .clip(shape = RoundedCornerShape(size = 10.dp))
-                    .weight(0.4f)
-                    .height(120.dp)
-            )
-        }
-
-        Button(
-            onClick = {
-                Toast.makeText(
-                    context, "Order Successful", Toast.LENGTH_SHORT
-                ).show()
-            },
-            colors = ButtonDefaults.buttonColors(containerColor = BrandColors.yellow),
-            shape = RoundedCornerShape(20.dp),
-            modifier = Modifier.padding(top = 16.dp)
-        ) {
-            Text(
-                text = stringResource(R.string.hero_cta_btn_text),
-                color = colorResource(R.color.text_black),
-                fontSize = 18.sp,
-                fontWeight = FontWeight.W500,
-            )
-        }
-    }
-}
-
-@Composable
-fun LowerPanel(modifier: Modifier = Modifier) {
-    Column(modifier = modifier
-        .background(color = colorResource(R.color.white))
-        .padding(8.dp)) {
-        WeeklySpecialCard()
-        Spacer(Modifier.height(8.dp))
-        MenuDish()
-    }
-}
-
-@Composable
-fun WeeklySpecialCard(modifier: Modifier = Modifier) {
-    Card(
-        colors = CardDefaults.cardColors(
-            containerColor = Color.Transparent
-        ),
-        modifier = modifier
-            .fillMaxWidth()
-    ) {
-        Text(
-            text = "Weekly Special",
-            color = BrandColors.charcoal,
-            fontSize = 26.sp,
-            fontWeight = FontWeight.Bold,
-            modifier = Modifier
-                .padding(8.dp)
-        )
-    }
-}
-
-@Composable
-fun MenuDish(modifier: Modifier = Modifier) {
-    Column(modifier = modifier) {
-        Card(
-            colors = CardDefaults.cardColors(
-                containerColor = Color.Transparent
-            ),
-            modifier = Modifier.fillMaxWidth()
-        ) {
-            Row(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(8.dp)
-            ) {
-                Column {
-                    Text(
-                        text = "Greek Salad",
-                        color = BrandColors.charcoal,
-                        fontSize = 18.sp,
-                        fontWeight = FontWeight.Bold
-                    )
-
-                    Text(
-                        text = "The famous Greek salad of " +
-                                "crispy lettuce, peppers, olives, " +
-                                "our Chicago ...",
-                        color = BrandColors.green,
-                        modifier = Modifier
-                            .padding(top = 5.dp, bottom = 5.dp)
-                            .fillMaxWidth(.75f)
-                    )
-
-                    Text(
-                        text = "$12.99",
-                        color = BrandColors.green,
-                        fontWeight = FontWeight.Bold
-                    )
-                }
-
-                Image(
-                    painter = painterResource(id = R.drawable.greeksalad),
-                    contentDescription = "",
-                )
-            }
-        }
-
-        HorizontalDivider(
-            modifier = Modifier.padding(start = 8.dp, end = 8.dp),
-            thickness = 1.dp,
-            color = BrandColors.yellow,
-        )
     }
 }
 
@@ -916,9 +766,12 @@ fun TextStylingDemo() {
             width = 10.dp,
             color = Color(0x8CFFFFFF)
         ),
-        modifier = Modifier.fillMaxSize().background(Color.Black).clickable{
-            textAlpha = if (textAlpha > 0f) 0f else 1f
-        }
+        modifier = Modifier
+            .fillMaxSize()
+            .background(Color.Black)
+            .clickable {
+                textAlpha = if (textAlpha > 0f) 0f else 1f
+            }
     ) {
         Text(
             buildAnnotatedString {
@@ -999,7 +852,9 @@ fun TextStylingDemo() {
                 }
             },
             letterSpacing = 7.sp,
-            modifier = Modifier.wrapContentSize(align = Alignment.Center).alpha(animateTextAlpha)
+            modifier = Modifier
+                .wrapContentSize(align = Alignment.Center)
+                .alpha(animateTextAlpha)
         )
     }
 }
