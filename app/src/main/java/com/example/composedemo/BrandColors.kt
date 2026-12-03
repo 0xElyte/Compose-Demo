@@ -4,9 +4,8 @@ import androidx.compose.ui.graphics.Color
 
 object BrandColors {
     val green = Color(0xFF495E57)
-    val yellow = Color(0XFFF4CE14)
-    val orange = Color(0XFFEE9972)
-    val pink = Color(0XFFFBDABB)
-    val cloud = Color(0XFFEDEFEE)
-    val charcoal = Color(0XFF333333)
+    val yellow = Color(0xFFF4CE14)
+    val pink = Color(0xFFFBDABB)
+    val cloud = Color(0xFFEDEFEE)
+    val charcoal = Color(0xFF333333)
 }

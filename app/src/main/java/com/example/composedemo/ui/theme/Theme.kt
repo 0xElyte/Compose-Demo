@@ -171,14 +171,36 @@ private fun setUpEdgeToEdge(view: View, darkTheme: Boolean) {
 
 val Purple700 = Color(0xFFEE9972)
 
-private val LightColorPalette = lightColorScheme(
-    primary = Purple700,
+private val LittleLemonDarkColorScheme = darkColorScheme(
+    primary = BrandColors.green,
+    secondary = PurpleGrey80,
+    tertiary = Pink80
+)
+
+private val LittleLemonLightColorScheme = lightColorScheme(
+    primary = BrandColors.yellow,
+    secondary = BrandColors.pink,
+    tertiary = Pink40
 )
 
 @Composable
-fun LittleLemonTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
+fun LittleLemonTheme(
+    darkTheme: Boolean = isSystemInDarkTheme(),
+    dynamicColor: Boolean = false,
+    content: @Composable () -> Unit
+) {
+    val colorScheme = when {
+        dynamicColor && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S -> {
+            val context = LocalContext.current
+            if (darkTheme) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+
+        darkTheme -> LittleLemonDarkColorScheme
+        else -> LittleLemonLightColorScheme
+    }
+
     MaterialTheme(
-        colorScheme = LightColorPalette,
+        colorScheme = colorScheme,
         typography = LittleLemonTypography,
         shapes = Shapes,
         content = content

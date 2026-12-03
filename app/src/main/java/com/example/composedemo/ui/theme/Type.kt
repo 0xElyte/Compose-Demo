@@ -7,6 +7,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
+import com.example.composedemo.BrandColors
 import com.example.composedemo.R
 
 val AbrilFatface = FontFamily(
@@ -28,34 +29,38 @@ val Poppins = FontFamily(
 val Typography = Typography(
     displayLarge = TextStyle(
         fontFamily = AbrilFatface,
-        fontWeight = FontWeight.Normal,
-        fontSize = 36.sp
+        fontWeight = FontWeight.SemiBold,
+        fontSize = 36.sp,
+        color = BrandColors.charcoal
     ),
     displayMedium = TextStyle(
         fontFamily = Montserrat,
         fontWeight = FontWeight.Bold,
-        fontSize = 20.sp
+        fontSize = 20.sp,
+        color = BrandColors.charcoal
     ),
     labelSmall = TextStyle(
         fontFamily = Montserrat,
-        fontWeight = FontWeight.Bold,
+        fontWeight = FontWeight.Normal,
         fontSize = 14.sp
     ),
     bodyLarge = TextStyle(
         fontFamily = Montserrat,
         fontWeight = FontWeight.Normal,
-        fontSize = 18.sp
+        fontSize = 18.sp,
+        color = BrandColors.green
     )
 )
 
 val LittleLemonTypography = Typography(
-    displayLarge = Typography.displayLarge.copy(fontFamily = Poppins),
-    displayMedium = Typography.displayMedium.copy(fontFamily = Poppins),
-    labelSmall = Typography.labelSmall.copy(fontFamily = Poppins),
-    bodyLarge = Typography.bodyLarge.copy(fontFamily = Poppins),
+    displayLarge = Typography.displayLarge.copy(fontFamily = Poppins, fontSize = 40.sp),
+    displayMedium = Typography.displayMedium.copy(fontFamily = Poppins, fontSize = 28.sp),
+    labelSmall = Typography.labelSmall.copy(fontFamily = Poppins, fontSize = 18.sp),
+    bodyLarge = Typography.bodyLarge.copy(fontFamily = Poppins, fontSize = 22.sp),
     bodyMedium = TextStyle(
         fontFamily = Poppins,
         fontWeight = FontWeight.Medium,
-        fontSize = 14.sp
+        fontSize = 18.sp,
+        color = BrandColors.green
     )
 )
