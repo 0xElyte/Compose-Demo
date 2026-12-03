@@ -29,7 +29,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.composedemo.BrandColors
 import com.example.composedemo.R
-import com.example.composedemo.TopAppBar
 import com.example.composedemo.data.DishRepository
 
 @Composable
@@ -44,8 +43,6 @@ fun DishDetails(id: Int) {
         var counter by remember {
             mutableIntStateOf(1)
         }
-
-        TopAppBar()
 
         Image(
             painter = painterResource(dish?.image ?: R.drawable.littlelemonlogo),

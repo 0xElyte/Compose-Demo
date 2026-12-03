@@ -6,7 +6,6 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.sp
-import com.example.composedemo.BrandColors
 import com.example.composedemo.R
 
 val AbrilFatface = FontFamily(
@@ -30,13 +29,11 @@ val Typography = Typography(
         fontFamily = AbrilFatface,
         fontWeight = FontWeight.SemiBold,
         fontSize = 36.sp,
-        color = BrandColors.charcoal
     ),
     displayMedium = TextStyle(
         fontFamily = Montserrat,
         fontWeight = FontWeight.Bold,
         fontSize = 20.sp,
-        color = BrandColors.charcoal
     ),
     labelSmall = TextStyle(
         fontFamily = Montserrat,
@@ -47,7 +44,6 @@ val Typography = Typography(
         fontFamily = Montserrat,
         fontWeight = FontWeight.Normal,
         fontSize = 18.sp,
-        color = BrandColors.green
     )
 )
 
@@ -60,6 +56,5 @@ val LittleLemonTypography = Typography(
         fontFamily = Poppins,
         fontWeight = FontWeight.Medium,
         fontSize = 18.sp,
-        color = BrandColors.green
     )
 )
