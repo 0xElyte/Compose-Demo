@@ -24,10 +24,10 @@ import com.example.composedemo.R
  * A data class to represent the information presented in the dog card
  */
 data class Dog(
-    @DrawableRes val imageResourceId: Int,
-    @StringRes val name: Int,
+    @param:DrawableRes val imageResourceId: Int,
+    @param:StringRes val name: Int,
     val age: Int,
-    @StringRes val hobbies: Int
+    @param:StringRes val hobbies: Int
 )
 
 val dogs = listOf(

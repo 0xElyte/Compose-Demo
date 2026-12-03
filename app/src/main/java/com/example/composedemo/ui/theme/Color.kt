@@ -2,11 +2,8 @@ package com.example.composedemo.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-val Purple80 = Color(0xFFD0BCFF)
 val PurpleGrey80 = Color(0xFFCCC2DC)
 val Pink80 = Color(0xFFEFB8C8)
-
-val Purple40 = Color(0xFF6650a4)
 val PurpleGrey40 = Color(0xFF625b71)
 val Pink40 = Color(0xFF7D5260)
 
@@ -36,7 +33,6 @@ val md_theme_light_outline = Color(0xFF707973)
 val md_theme_light_inverseOnSurface = Color(0xFFEFF1ED)
 val md_theme_light_inverseSurface = Color(0xFF2E312F)
 val md_theme_light_inversePrimary = Color(0xFF6CDBAC)
-val md_theme_light_shadow = Color(0xFF000000)
 val md_theme_light_surfaceTint = Color(0xFF006C4C)
 val md_theme_light_outlineVariant = Color(0xFFBFC9C2)
 val md_theme_light_scrim = Color(0xFF000000)
@@ -67,7 +63,6 @@ val md_theme_dark_outline = Color(0xFF8A938C)
 val md_theme_dark_inverseOnSurface = Color(0xFF191C1A)
 val md_theme_dark_inverseSurface = Color(0xFFE1E3DF)
 val md_theme_dark_inversePrimary = Color(0xFF006C4C)
-val md_theme_dark_shadow = Color(0xFF000000)
 val md_theme_dark_surfaceTint = Color(0xFF6CDBAC)
 val md_theme_dark_outlineVariant = Color(0xFF404943)
 val md_theme_dark_scrim = Color(0xFF000000)

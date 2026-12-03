@@ -1,3 +1,5 @@
+@file:Suppress("DEPRECATION")
+
 package com.example.composedemo.ui.theme
 
 import android.app.Activity
@@ -168,8 +170,6 @@ private fun setUpEdgeToEdge(view: View, darkTheme: Boolean) {
     controller.isAppearanceLightStatusBars = !darkTheme
     controller.isAppearanceLightNavigationBars = !darkTheme
 }
-
-val Purple700 = Color(0xFFEE9972)
 
 private val LittleLemonDarkColorScheme = darkColorScheme(
     primary = BrandColors.green,

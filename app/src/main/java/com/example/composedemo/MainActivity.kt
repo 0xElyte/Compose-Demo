@@ -104,8 +104,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             ComposeDemoTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-//                    MyApp()
-                    LittleLemonApp()
+                    MyApp()
                 }
             }
         }
@@ -131,12 +130,12 @@ fun MyApp() {
         }
 
         composable(
-            route = TaskApp.route + "/{${TaskApp.tasksCompleted}}",
+            route = TaskApp.route + "/{${TaskApp.TASKS_COMPLETED}}",
             arguments = listOf(
-                navArgument(TaskApp.tasksCompleted) { type = NavType.IntType }
+                navArgument(TaskApp.TASKS_COMPLETED) { type = NavType.IntType }
             )
         ) { backStackEntry ->
-            TaskApp(backStackEntry.arguments?.getInt(TaskApp.tasksCompleted))
+            TaskApp(backStackEntry.arguments?.getInt(TaskApp.TASKS_COMPLETED))
         }
 
         composable(ComposeTutorialApp.route) {
@@ -635,10 +634,10 @@ fun LittleLemonApp() {
                         }
 
                         composable(
-                            DishDetails.route + "/{${DishDetails.argDishId}}",
-                            arguments = listOf(navArgument(DishDetails.argDishId) { type = NavType.IntType })
+                            DishDetails.route + "/{${DishDetails.ARG_DISH_ID}}",
+                            arguments = listOf(navArgument(DishDetails.ARG_DISH_ID) { type = NavType.IntType })
                         ) {
-                            val id = requireNotNull(it.arguments?.getInt(DishDetails.argDishId)) { "Dish id is null" }
+                            val id = requireNotNull(it.arguments?.getInt(DishDetails.ARG_DISH_ID)) { "Dish id is null" }
                             DishDetails(id)
                         }
                     }

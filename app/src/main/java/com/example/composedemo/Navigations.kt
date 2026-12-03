@@ -18,7 +18,7 @@ object BottomTabNavigation : Navigations {
 }
 
 object TaskApp : Navigations {
-    const val tasksCompleted = "tasksCompleted"
+    const val TASKS_COMPLETED = "tasksCompleted"
     override val route = "TaskApp"
 }
 
