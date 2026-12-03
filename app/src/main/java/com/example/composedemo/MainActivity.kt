@@ -848,7 +848,7 @@ fun TextStylingDemo() {
 //                        ),
                     )
                 ) {
-                    append("e")
+                    append("e!")
                 }
             },
             letterSpacing = 7.sp,
