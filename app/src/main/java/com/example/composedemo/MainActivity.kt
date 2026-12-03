@@ -104,7 +104,8 @@ class MainActivity : ComponentActivity() {
         setContent {
             ComposeDemoTheme {
                 Surface(modifier = Modifier.fillMaxSize()) {
-                    MyApp()
+//                    MyApp()
+                    LittleLemonApp()
                 }
             }
         }

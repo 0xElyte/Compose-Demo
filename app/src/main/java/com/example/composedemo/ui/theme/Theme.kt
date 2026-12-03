@@ -179,7 +179,7 @@ private val LightColorPalette = lightColorScheme(
 fun LittleLemonTheme(darkTheme: Boolean = isSystemInDarkTheme(), content: @Composable () -> Unit) {
     MaterialTheme(
         colorScheme = LightColorPalette,
-        typography = Typography,
+        typography = LittleLemonTypography,
         shapes = Shapes,
         content = content
     )
