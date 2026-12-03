@@ -748,13 +748,13 @@ fun AnimationDemoApp() {
 @Composable
 fun TextStylingDemo() {
     var textAlpha by remember{
-        mutableFloatStateOf(0f)
+        mutableFloatStateOf(1f)
     }
 
     val animateTextAlpha by animateFloatAsState(
         targetValue = textAlpha,
         animationSpec = tween(
-            durationMillis = 4000,
+            durationMillis = 3500,
             easing = EaseInOutBounce
         )
     )
@@ -795,22 +795,22 @@ fun TextStylingDemo() {
                             )
                     ),
                 ) {
-                    append("M")
+                    append("C")
                 }
 
                 withStyle(
                     style = SpanStyle(
                         fontSize = 38.sp,
                         color = Color.White,
-                        textDecoration = TextDecoration.combine(
-                            listOf(
-                                TextDecoration.LineThrough,
-                                TextDecoration.Underline
-                            )
-                        ),
+//                        textDecoration = TextDecoration.combine(
+//                            listOf(
+//                                TextDecoration.LineThrough,
+//                                TextDecoration.Underline
+//                            )
+//                        ),
                     )
                 ) {
-                    append("y ")
+                    append("lick ")
                 }
 
                 withStyle(
@@ -833,22 +833,22 @@ fun TextStylingDemo() {
                             )
                     ),
                 ) {
-                    append("T")
+                    append("M")
                 }
 
                 withStyle(
                     style = SpanStyle(
                         fontSize = 38.sp,
                         color = Color.White,
-                        textDecoration = TextDecoration.combine(
-                            listOf(
-                                TextDecoration.LineThrough,
-                                TextDecoration.Underline
-                            )
-                        ),
+//                        textDecoration = TextDecoration.combine(
+//                            listOf(
+//                                TextDecoration.LineThrough,
+//                                TextDecoration.Underline
+//                            )
+//                        ),
                     )
                 ) {
-                    append("ext")
+                    append("e")
                 }
             },
             letterSpacing = 7.sp,
